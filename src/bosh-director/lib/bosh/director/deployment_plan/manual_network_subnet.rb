@@ -151,15 +151,14 @@ module Bosh::Director
         return false unless range && subnet.range
 
         range == subnet.range ||
-          range.include?(subnet.range) ||
-          subnet.range.include?(range)
+          range.overlaps?(subnet.range)
       rescue IPAddr::InvalidAddressError
         false
       end
 
       def is_reservable?(ip)
         restricted_ips.each do | restricted_ip |
-          return false if restricted_ip.include?(ip)
+          return false if restricted_ip.overlaps?(ip)
           rescue IPAddr::InvalidAddressError  # when ip versions are not the same
           return false
         end
